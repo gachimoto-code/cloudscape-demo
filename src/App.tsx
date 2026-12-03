@@ -175,7 +175,6 @@ function CreateForm({ onCreated }: { onCreated: (name: string) => void }) {
           </Button>
         </SpaceBetween>
       }
-      header={<Header variant="h1">サービスを作成</Header>}
     >
       <Container>
         <SpaceBetween size="l">
@@ -235,8 +234,11 @@ export default function App() {
         <SideNavigation
           header={{ href: "#", text: "Cloudscape デモコンソール" }}
           activeHref={page}
-          onFollow={({ detail }) => {
-            if (!detail.external) setPage(detail.href as Page);
+          onFollow={(event) => {
+            if (!event.detail.external) {
+              event.preventDefault();
+              setPage(event.detail.href as Page);
+            }
           }}
           items={[
             { type: "link", text: "ダッシュボード", href: "dashboard" },
